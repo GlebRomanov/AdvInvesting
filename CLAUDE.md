@@ -118,3 +118,12 @@ scripts/build.mjs (`ANALYTICS`, адреса — `goatcounter` у site.json) н�
   OneDrive `…\Desktop\AdvInvesting\inbox` — якщо в нашому `inbox/` порожньо, подивитися там.
 - `gh` у PowerShell: якщо команда не знаходиться, оновити PATH
   (`$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')`).
+
+## Відкладені ідеї
+
+- **Коментарі під нотатками** (обговорено 05.12.2026, рішення відкладено автором). Рекомендований варіант — Cusdis
+  (cusdis.com): без реєстрації для читачів, без cookies, з премодерацією кожного коментаря. Альтернативи: віджет
+  коментарів Telegram (потрібен публічний канал з групою обговорення), Giscus (потребує GitHub — не для цієї аудиторії).
+  Disqus і подібні — ні (реклама, трекери). Якщо автор погодиться: він реєструється на cusdis.com сам; підключити
+  віджет один раз у шаблоні нотаток (scripts/build.mjs), додати Cusdis до дозволених сервісів вище і рядок про
+  модерацію у футер.

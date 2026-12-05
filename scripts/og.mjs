@@ -1,5 +1,5 @@
 // Генерує картинку прев'ю og.png (1200×630) для випуску через локальний Chrome/Edge.
-// Запуск: node scripts/og.mjs 01-odna-liudyna-i-500-kompanii   (або без аргументу — для всіх випусків без og.png)
+// Запуск: node scripts/og.mjs doslidzhennia/slug   (адреса з data/items.json; без аргументу — для всіх матеріалів без og.png)
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -7,7 +7,9 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const site = JSON.parse(fs.readFileSync(path.join(ROOT, 'site.json'), 'utf8'));
+const readJson = rel => JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
+const site = readJson('site.json');
+const RUBRICS = readJson('data/rubrics.json');
 const MONTHS = ['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'];
 const dateLabel = iso => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; };
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -44,26 +46,29 @@ h1 em{font-style:italic;color:#b8774f}
 </style></head><body>
 <div class="bar"></div>
 <div class="box">
-  <div class="kicker"><span>${esc(site.rubric)} · <b>№${it.num}</b></span><span>${dateLabel(it.date)}</span></div>
+  <div class="kicker"><span>${esc(RUBRICS.find(r => r.code === it.rubric).ogKicker)} · <b>${it.rubric === 'rynok' && it.number ? '№' + it.number : it.modules.map(m => 'М' + m).join(' · ')}</b></span><span>${dateLabel(it.date)}</span></div>
   <h1>${it.titleHtml || esc(it.title)}</h1>
   <div class="foot"><strong><span class="dots"><i style="background:#E5A985"></i><i style="background:#8FC5FB"></i></span>${esc(site.brand)}</strong>
   <span>Не прогноз і не порада</span></div>
 </div></body></html>`;
 }
 
-const issuesDir = path.join(ROOT, 'issues');
-const targets = process.argv[2] ? [process.argv[2]]
-  : fs.readdirSync(issuesDir).filter(d => fs.existsSync(path.join(issuesDir, d, 'meta.json')) && !fs.existsSync(path.join(issuesDir, d, 'og.png')));
+const norm = u => u.replace(/^\/+/, '').replace(/\/?$/, '/');
+const items = readJson('data/items.json').map(it => ({ ...it, url: norm(it.url) }));
+const dirOf = it => path.join(ROOT, 'content', it.url);
+const targets = process.argv[2]
+  ? items.filter(it => it.url === norm(process.argv[2]))
+  : items.filter(it => !fs.existsSync(path.join(dirOf(it), 'og.png')));
+if (process.argv[2] && !targets.length) { console.error('Немає такої адреси в data/items.json'); process.exit(1); }
 
-for (const slug of targets) {
-  const it = JSON.parse(fs.readFileSync(path.join(issuesDir, slug, 'meta.json'), 'utf8'));
+for (const it of targets) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'og-'));
   const html = path.join(tmp, 'og.html');
   fs.writeFileSync(html, template(it));
-  const out = path.join(issuesDir, slug, 'og.png');
+  const out = path.join(dirOf(it), 'og.png');
   execFileSync(browser, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1',
     '--window-size=1200,630', '--virtual-time-budget=8000', `--user-data-dir=${path.join(tmp, 'profile')}`,
-    `--screenshot=${out}`, 'file:///' + html.replace(/\\/g, '/')], { stdio: 'ignore' });
+    `--screenshot=${out}`, 'file:///' + html.split(path.sep).join('/')], { stdio: 'ignore' });
   fs.rmSync(tmp, { recursive: true, force: true });
   console.log('og.png →', out);
 }

@@ -1,0 +1,6 @@
+[
+  { "code": "rynok",         "name": "Ринок",        "ogKicker": "Курс на живому ринку", "color": "#b8774f", "text": "#ffffff" },
+  { "code": "doslidzhennia", "name": "Дослідження",  "ogKicker": "Дослідження",          "color": "#2f6fb0", "text": "#ffffff" },
+  { "code": "istorii",       "name": "Історії",      "ogKicker": "Історії",              "color": "#222222", "text": "#ffffff" },
+  { "code": "holosy",        "name": "Голоси",       "ogKicker": "Голоси",               "color": "#8FC5FB", "text": "#1f2023" }
+]

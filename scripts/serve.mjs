@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = path.join(ROOT, '_site');
-const EXTRA = { '/__original/': path.join(ROOT, 'issues') }; // оригінали випусків для порівняння
+const EXTRA = { '/__original/': path.join(ROOT, 'content') }; // оригінали матеріалів: /__original/<url>page.html
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.png': 'image/png', '.txt': 'text/plain; charset=utf-8', '.svg': 'image/svg+xml', '.js': 'text/javascript' };
 const PORT = Number(process.env.PORT) || 8080;
 

@@ -52,10 +52,37 @@
 .ks-ann{font-size:16px;color:var(--ks-grey);margin:0}
 .ks-note{background:#fff;border:1px dashed #9aa0ab;border-radius:14px;padding:22px 24px;color:var(--ks-grey)}
 
+.ks-foot a{color:var(--ks-blue-d);text-decoration:none;font-weight:600}
+.ks-foot a:hover{text-decoration:underline}
+
+/* ---------- сторінка «Про курс» ---------- */
+.ks-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:32px 0 0}
+.ks-facts div{background:#fff;border:1px solid var(--ks-line);border-radius:14px;padding:16px;font-size:14px;color:var(--ks-grey);line-height:1.35}
+.ks-facts b{display:block;font-size:30px;font-weight:700;line-height:1.1;color:var(--ks-blue-d);margin-bottom:4px}
+.ks-btn{display:inline-block;background:var(--ks-dark);color:#fff;text-decoration:none;font-weight:700;font-size:16px;
+  border-radius:999px;padding:13px 26px;transition:background .15s}
+.ks-btn:hover{background:var(--ks-blue-d)}
+.ks-bullets{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ks-bullets li{position:relative;padding:0 0 0 26px;font-size:17px}
+.ks-bullets li::before{content:"";position:absolute;left:0;top:.6em;width:10px;height:10px;border-radius:50%;background:var(--ks-peach)}
+.ks-mods{list-style:none;margin:0;padding:0;border-top:1px solid var(--ks-line)}
+.ks-mods li{display:grid;grid-template-columns:120px 1fr;gap:4px 16px;padding:14px 0;border-bottom:1px solid var(--ks-line);font-size:17px}
+.ks-mods span{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ks-grey);padding-top:4px}
+.ks-mods li:last-child span{color:var(--ks-peach-d)}
+.ks-author{background:#fff;border:1px solid var(--ks-line);border-radius:14px;padding:22px 24px}
+.ks-author b{font-size:20px}
+.ks-author p{margin:6px 0 0;font-size:16px;color:var(--ks-grey)}
+.ks-text{font-size:17px}
+
 @media (max-width:640px){
+  .ks-facts{grid-template-columns:repeat(2,1fr)}
+  .ks-mods li{grid-template-columns:1fr;gap:2px}
+  .ks-mods span{padding:0}
+  .ks-btn{display:block;text-align:center}
   .ks-head .ks-in{padding:14px 16px}
-  .ks-brand{font-size:15px}
-  .ks-nav{gap:16px;font-size:14px}
+  .ks-head .ks-in{gap:10px}
+  .ks-brand{font-size:14px;gap:6px}
+  .ks-nav{gap:14px;font-size:13.5px}
   .ks-main{padding:36px 16px 32px}
   .ks-h1{font-size:34px}
   .ks-lead{font-size:18px}

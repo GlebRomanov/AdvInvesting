@@ -114,6 +114,37 @@
     .stack b{white-space:nowrap} .s2 b{font-size:11px!important}
   }
 </style>
+<style id="ks-layout-v2">
+  /* Правки оформлення 05.12.2026 (текст не змінено): менший кегль, відокремлений вступ, хроніка як таймлайн */
+  body{font-size:17px}
+  h1{font-size:40px}
+  .lead{font-size:18px;line-height:1.55;margin:0 0 40px;padding:0 0 28px;border-bottom:1px solid var(--line)}
+  h2{font-size:28px}
+  .quote{font-size:18px}
+
+  .story{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px 28px 10px;margin:0 0 36px}
+  .story::before{content:"Хроніка";display:block;font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;
+    color:var(--grey);margin:0 0 20px}
+  .story p{position:relative;font-size:16px;line-height:1.55;margin:0;padding:0 0 22px 30px;
+    display:grid;grid-template-columns:118px 1fr;gap:0 18px}
+  .story p::before{content:"";position:absolute;left:5px;top:12px;bottom:-8px;width:2px;background:var(--soft)}
+  .story p:last-child::before{display:none}
+  .story p::after{content:"";position:absolute;left:0;top:5px;width:12px;height:12px;border-radius:50%;
+    background:#fff;border:3px solid var(--peach-d)}
+  .story p:nth-child(4)::after{border-color:var(--blue-d)}
+  .story .beat{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--peach-d);padding-top:2px;white-space:nowrap}
+  .story p:nth-child(4) .beat{color:var(--blue-d)}
+
+  @media (max-width:640px){
+    body{font-size:16px}
+    h1{font-size:31px} h2{font-size:24px}
+    .lead{font-size:17px;margin-bottom:28px;padding-bottom:22px}
+    .story{padding:20px 18px 6px;border-radius:12px}
+    .story p{display:block;font-size:15.5px;padding-left:28px;padding-bottom:18px}
+    .story .beat{display:block;margin-bottom:2px}
+    .quote{font-size:17px;padding:22px 22px}
+  }
+</style>
 </head>
 <body>
 <main class="wrap">

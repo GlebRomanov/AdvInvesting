@@ -26,7 +26,7 @@ function header(prefix, current) {
 </div></header>`;
 }
 const footer = () => `<footer class="ks-foot"><div class="ks-in">
-  <span><b>Не прогноз і не порада купувати чи продавати.</b></span><span>${esc(site.brand)} · ${YEAR}</span>
+  <span><b>Не прогноз і не порада купувати чи продавати.</b></span><span>${site.courseUrl ? `<a href="${esc(site.courseUrl)}">${esc(site.brand)}</a>` : esc(site.brand)} · ${YEAR}</span>
 </div></footer>`;
 
 function metaTags({ title, description, url, image }) {
@@ -121,6 +121,7 @@ write('index.html', shellPage({
   body: `<div class="ks-kicker">${esc(site.brand)}</div>
 <h1 class="ks-h1">Курс на <em>живому ринку</em></h1>
 <p class="ks-lead">${esc(site.rubricAbout)}</p>
+${site.courseUrl ? `<p style="margin:20px 0 0;font-size:16px"><a href="pro-kurs/" style="color:var(--ks-blue-d);font-weight:700;text-decoration:none">Про курс →</a></p>` : ''}
 <h2 class="ks-h2" id="vypusky">Випуски</h2>
 <ul class="ks-list">
 ${cards}

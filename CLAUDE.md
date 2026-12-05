@@ -58,6 +58,9 @@ inbox/                     сюди автор кладе нові випуск�
 
 - **Індексація закрита**: `site.json` → `"noindex": true` дає `<meta name="robots" content="noindex">` і robots.txt,
   що забороняє всіх, крім ботів прев'ю (TelegramBot, facebookexternalhit, Twitterbot).
+  Увага: пошуковики читають robots.txt лише з кореня домену. Поки сайт живе на glebromanov.github.io/AdvInvesting/,
+  наш robots.txt не діє, і закриває сайт саме мета-тег noindex (так і має бути: бот бачить noindex і не індексує).
+  З власним доменом robots.txt запрацює.
   Відкрити для пошуковиків: поставити `"noindex": false`, закомітити, запушити.
 - **Свій домен**: див. README.md, розділ «Свій домен». Після підключення змінити `baseUrl` у `site.json`.
 - Сторінка «Про курс» — `pages/pro-kurs.html`; текст дасть автор, вставити як є.

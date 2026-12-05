@@ -1,7 +1,7 @@
 // Збірка статичного сайту в папку _site/. Без залежностей: node scripts/build.mjs
-// Дані: data/items.json (матеріали), data/rubrics.json (рубрики).
-// Сторінка матеріалу: content/<url>/page.html (+ og.png та інші файли поруч).
-// Текст матеріалів не змінюється: у їхній HTML лише додаються мета-теги в <head>
+// Дані: data/items.json (нотатки), data/rubrics.json (рубрики).
+// Сторінка нотатки: content/<url>/page.html (+ og.png та інші файли поруч).
+// Текст нотаток не змінюється: у їхній HTML лише додаються мета-теги в <head>
 // та шапка/футер на початку і в кінці <body>.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -24,16 +24,19 @@ const write = (rel, content) => { const f = path.join(OUT, rel); fs.mkdirSync(pa
 const rubricLabel = it => it.rubric === 'rynok' && it.number ? `${rubricOf('rynok').name} · №${it.number}` : rubricOf(it.rubric).name;
 const ogTitle = it => it.rubric === 'rynok' && it.number ? `№${it.number}. ${it.title}` : it.title;
 
-// prefix — відносний шлях до кореня сайту ('' для головної, '../../' для матеріалу)
+// prefix — відносний шлях до кореня сайту ('' для головної, '../../' для нотатки)
 function header(prefix, current) {
   const cur = name => current === name ? ' aria-current="page"' : '';
   return `<header class="ks-head"><div class="ks-in">
-  <a class="ks-brand" href="${prefix || './'}"><span><i></i></span>${esc(site.brand)}</a>
-  <nav class="ks-nav"><a href="${prefix || './'}"${cur('home')}>Матеріали</a><a href="${prefix}pro-kurs/"${cur('about')}>Про курс</a></nav>
+  <a class="ks-brand" href="${prefix || './'}"><b>${esc(site.brand)}</b><small>${esc(site.tagline)}</small></a>
+  <nav class="ks-nav"><a href="${prefix || './'}"${cur('home')}>Нотатки</a><a href="${prefix}pro-avtora/"${cur('about')}>Про автора</a></nav>
 </div></header>`;
 }
-const footer = () => `<footer class="ks-foot"><div class="ks-in">
-  <span><b>Не прогноз і не порада купувати чи продавати.</b></span><span>${site.courseUrl ? `<a href="${esc(site.courseUrl)}">${esc(site.brand)}</a>` : esc(site.brand)} · ${YEAR}</span>
+const noticeHtml = () => `${esc(site.notice)} Офіційна сторінка курсу — <a href="${esc(site.courseUrl)}">${esc(site.courseUrl.replace(/^https?:\/\//, ''))}</a>`;
+const footer = (withNotice = true) => `${withNotice ? `<aside class="ks-noticebar"><div class="ks-in"><p class="ks-notice">${noticeHtml()}</p></div></aside>
+` : ''}<footer class="ks-foot"><div class="ks-in">
+  <p class="ks-disc">${esc(site.footer)}</p>
+  <p class="ks-fl"><a href="${esc(site.courseUrl)}">Офіційна сторінка курсу «${esc(site.courseName)}»</a><span>${esc(site.brand)} · ${YEAR}</span></p>
 </div></footer>`;
 
 function metaTags({ title, description, url, image, type = 'article' }) {
@@ -42,7 +45,7 @@ function metaTags({ title, description, url, image, type = 'article' }) {
     `<meta name="description" content="${esc(description)}">`,
     `<link rel="canonical" href="${esc(url)}">`,
     `<meta property="og:type" content="${type}">`,
-    `<meta property="og:site_name" content="${esc(site.brand)}">`,
+    `<meta property="og:site_name" content="${esc(site.siteName)}">`,
     '<meta property="og:locale" content="uk_UA">',
     `<meta property="og:title" content="${esc(title)}">`,
     `<meta property="og:description" content="${esc(description)}">`,
@@ -58,7 +61,7 @@ function metaTags({ title, description, url, image, type = 'article' }) {
   return t.filter(Boolean).join('\n');
 }
 
-function shellPage({ prefix, current, title, description, urlPath, image, body, type = 'website', extraHead = '' }) {
+function shellPage({ prefix, current, title, description, urlPath, image, body, type = 'website', extraHead = '', notice = true }) {
   return `<!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -74,7 +77,7 @@ ${header(prefix, current)}
 <main class="ks-main">
 ${body}
 </main>
-${footer()}
+${footer(notice)}
 </body>
 </html>
 `;
@@ -89,7 +92,7 @@ const items = readJson('data/items.json')
   .map(it => ({ ...it, url: it.url.replace(/^\/+/, '').replace(/\/?$/, '/') }))
   .sort((a, b) => b.date.localeCompare(a.date)); // стабільне сортування: при однаковій даті — порядок у items.json (новіше — вище)
 
-// Сторінки матеріалів
+// Сторінки нотаток
 for (const it of items) {
   rubricOf(it.rubric);
   if (!it.url.startsWith(it.rubric + '/')) throw new Error(`Адреса ${it.url} має починатися з ${it.rubric}/`);
@@ -105,7 +108,7 @@ for (const it of items) {
     url: `${base}/${it.url}`,
     image: hasOg ? `${base}/${it.url}og.png` : null,
   }) + `\n<link rel="stylesheet" href="${prefix}assets/site.css">\n<!-- /ks:meta -->\n`;
-  // мета-теги — одразу після viewport (або перед </head>), тож CSS матеріалу йде пізніше і має пріоритет
+  // мета-теги — одразу після viewport (або перед </head>), тож CSS нотатки йде пізніше і має пріоритет
   if (/<meta name="viewport"[^>]*>/i.test(html)) html = html.replace(/(<meta name="viewport"[^>]*>)/i, `$1${head}`);
   else html = html.replace(/<\/head>/i, `${head}</head>`);
   if (!/fonts\.googleapis\.com\/css2\?family=Mulish/.test(html)) html = html.replace(/<\/head>/i, `${FONT}\n</head>`);
@@ -115,14 +118,14 @@ for (const it of items) {
   for (const f of fs.readdirSync(src)) if (f !== 'page.html') fs.cpSync(path.join(src, f), path.join(OUT, it.url, f), { recursive: true });
 }
 
-// Головна: стрічка матеріалів із фільтрами
+// Головна: стрічка нотаток із фільтрами
 const usedRubrics = RUBRICS.filter(r => items.some(it => it.rubric === r.code));
 const MODULES = [1, 2, 3, 4, 5, 6];
 const chip = (param, value, label) =>
   `<a class="ks-chip" href="?${param}=${value}" data-${param}="${value}">${label}</a>`;
 const filters = `<div class="ks-filters" aria-label="Фільтри">
   <div class="ks-row" role="group" aria-label="Рубрика"><a class="ks-chip" href="./" data-r="">Усе</a>${usedRubrics.map(r => chip('r', r.code, esc(r.name))).join('')}</div>
-  <div class="ks-row" role="group" aria-label="Модуль"><a class="ks-chip" href="./" data-m="">Усі модулі</a>${MODULES.map(m => chip('m', m, `М${m}`)).join('')}</div>
+  <div class="ks-row" role="group" aria-label="До теми модуля"><span class="ks-rowlab">До теми модуля:</span><a class="ks-chip" href="./" data-m="">Усі</a>${MODULES.map(m => chip('m', m, `М${m}`)).join('')}</div>
 </div>`;
 const cards = items.map(it => {
   const r = rubricOf(it.rubric);
@@ -135,21 +138,24 @@ const cards = items.map(it => {
 }).join('\n');
 const filterScript = `<script>
 (function(){
-  var d=document; d.documentElement.className+=' ks-js';
+  var d=document, PAGE=12, limit=PAGE; d.documentElement.className+=' ks-js';
   function apply(){
     var q=new URLSearchParams(location.search), r=q.get('r')||'', m=q.get('m')||'', n=0;
     d.querySelectorAll('.ks-item').forEach(function(li){
       var ok=(!r||li.getAttribute('data-r')===r)&&(!m||li.getAttribute('data-m').indexOf(' '+m+' ')>-1);
-      li.hidden=!ok; if(ok)n++;
+      if(ok)n++; li.hidden=!ok||n>limit;
     });
     d.getElementById('ks-empty').hidden=n>0;
+    var b=d.getElementById('ks-moreb'); b.hidden=n<=limit;
+    b.textContent='Показати ще · '+Math.min(PAGE,n-limit)+' з '+(n-limit);
     d.querySelectorAll('.ks-chip').forEach(function(a){
       var on=a.hasAttribute('data-r')?a.getAttribute('data-r')===r:a.getAttribute('data-m')===m;
       if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');
     });
   }
   d.addEventListener('click',function(e){
-    var a=e.target.closest&&e.target.closest('.ks-chip'); if(!a)return; e.preventDefault();
+    if(e.target.id==='ks-moreb'){limit+=PAGE;apply();return;}
+    var a=e.target.closest&&e.target.closest('.ks-chip'); if(!a)return; e.preventDefault(); limit=PAGE;
     var q=new URLSearchParams(location.search);
     ['r','m'].forEach(function(k){ if(a.hasAttribute('data-'+k)){ var v=a.getAttribute('data-'+k); if(v)q.set(k,v);else q.delete(k);} });
     var s=q.toString(); history.replaceState(null,'',location.pathname+(s?'?'+s:'')); apply();
@@ -160,19 +166,20 @@ const filterScript = `<script>
 `;
 write('index.html', shellPage({
   prefix: '', current: 'home', urlPath: '',
-  title: `Матеріали курсу · ${site.brand}`,
+  title: site.siteName,
   description: site.siteAbout,
   image: items[0] && fs.existsSync(path.join(ROOT, 'content', items[0].url, 'og.png')) ? `${base}/${items[0].url}og.png` : null,
-  extraHead: filterScript,
-  body: `<div class="ks-kicker">${esc(site.brand)}</div>
-<h1 class="ks-h1">Матеріали <em>курсу</em></h1>
+  extraHead: filterScript, notice: false,
+  body: `<div class="ks-kicker">${esc(site.tagline)}</div>
+<h1 class="ks-h1">Нотатки <em>на полях</em></h1>
 <p class="ks-lead">${esc(site.siteAbout)}</p>
-${site.courseUrl ? `<p class="ks-more"><a href="pro-kurs/">Про курс →</a></p>` : ''}
+<p class="ks-notice">${noticeHtml()}</p>
 ${filters}
-<ul class="ks-list" id="materialy">
+<ul class="ks-list" id="notatky">
 ${cards}
 </ul>
-<p class="ks-empty" id="ks-empty" hidden>Поки немає матеріалів під цей фільтр.</p>`,
+<button type="button" class="ks-moreb" id="ks-moreb" hidden>Показати ще</button>
+<p class="ks-empty" id="ks-empty" hidden>Поки немає нотаток під цей фільтр.</p>`,
 }));
 
 // Службові сторінки з pages/*.html (перший рядок: <!-- title: ... | description: ... -->)
@@ -184,11 +191,20 @@ for (const f of fs.readdirSync(path.join(ROOT, 'pages')).filter(f => f.endsWith(
   const sub = new URL(base + '/').pathname.replace(/^\/|\/$/g, '');
   const prefix = is404 ? (sub ? `/${sub}/` : '/') : '../';
   write(is404 ? '404.html' : `${name}/index.html`, shellPage({
-    prefix, current: name === 'pro-kurs' ? 'about' : '',
+    prefix, current: name === 'pro-avtora' ? 'about' : '',
     urlPath: is404 ? '404.html' : `${name}/`,
     title: `${m ? m[1] : name} · ${site.brand}`, description: m ? m[2] : site.siteAbout,
     body: raw.replace(/^<!--[\s\S]*?-->\s*/, ''),
   }));
+}
+
+// Переадресація старих адрес
+for (const [from, to] of [['pro-kurs/', 'pro-avtora/']]) {
+  write(`${from}index.html`, `<!DOCTYPE html><html lang="uk"><head><meta charset="utf-8"><title>Переадресація</title>
+<meta name="robots" content="noindex"><link rel="canonical" href="${base}/${to}">
+<meta http-equiv="refresh" content="0; url=../${to}"></head>
+<body><p><a href="../${to}">Сторінка переїхала →</a></p></body></html>
+`);
 }
 
 // robots.txt: усім пошуковикам закрито, ботам прев'ю (Telegram та ін.) — відкрито
@@ -197,4 +213,4 @@ write('robots.txt', site.noindex
   : `User-agent: *\nAllow: /\n`);
 if (fs.existsSync(path.join(ROOT, 'CNAME'))) fs.copyFileSync(path.join(ROOT, 'CNAME'), path.join(OUT, 'CNAME'));
 write('.nojekyll', '');
-console.log(`Зібрано: ${items.length} матеріал(ів), сайт у ${OUT}`);
+console.log(`Зібрано: ${items.length} нотат(ок), сайт у ${OUT}`);

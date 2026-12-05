@@ -48,7 +48,7 @@ h1 em{font-style:italic;color:#b8774f}
 <div class="box">
   <div class="kicker"><span>${esc(RUBRICS.find(r => r.code === it.rubric).ogKicker)} · <b>${it.rubric === 'rynok' && it.number ? '№' + it.number : it.modules.map(m => 'М' + m).join(' · ')}</b></span><span>${dateLabel(it.date)}</span></div>
   <h1>${it.titleHtml || esc(it.title)}</h1>
-  <div class="foot"><strong><span class="dots"><i style="background:#E5A985"></i><i style="background:#8FC5FB"></i></span>${esc(site.brand)}</strong>
+  <div class="foot"><strong><span class="dots"><i style="background:#E5A985"></i><i style="background:#8FC5FB"></i></span>${esc(site.siteName)}</strong>
   <span>Не прогноз і не порада</span></div>
 </div></body></html>`;
 }

@@ -103,6 +103,27 @@
   .kp div{background:#fff;border-radius:10px;padding:10px 12px;font-size:12.5px;color:var(--grey)}
   .kp b{display:block;font-size:24px;line-height:1.15;color:var(--peach-d)}
   .kp .big b{color:var(--ink)} .kp .big b span{color:var(--peach-d)}
+
+  .st{background:#fff;border-radius:10px;padding:10px 12px;margin-bottom:8px}
+  .st:last-child{margin-bottom:0}
+  .c4p h5 .no{display:inline-flex;width:20px;height:20px;border-radius:50%;background:var(--dark);color:#fff;font-size:11px;align-items:center;justify-content:center;margin-right:8px;vertical-align:1px}
+  .st h5{margin:0 0 8px}
+  .wb{display:flex;height:16px;border-radius:4px;overflow:hidden;gap:2px}
+  .wl{display:flex;justify-content:space-between;font-size:12.5px;color:var(--grey);margin-top:5px;gap:8px}
+  .wl b{color:var(--ink)}
+  .pc{display:grid;grid-template-columns:70px 1fr 58px;align-items:center;gap:8px;margin:4px 0;font-size:12.5px;color:var(--grey)}
+  .pc div{height:14px;background:var(--soft);border-radius:3px;display:flex;justify-content:flex-end}
+  .pc i{display:block;height:100%;border-radius:3px}
+  .pc b{color:var(--ink);text-align:right;font-size:13.5px}
+  .ct{display:flex;height:34px;border-radius:6px;overflow:hidden;gap:2px}
+  .ct div{display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;min-width:0;white-space:nowrap}
+  .cl{display:flex;gap:2px;font-size:11.5px;color:var(--grey);margin-top:4px}
+  .cl span{text-align:center;min-width:0;white-space:nowrap}
+  .tot{text-align:right;font-size:13px;color:var(--grey);margin-top:8px;border-top:1px solid var(--line);padding-top:6px}
+  .tot b{color:var(--ink);font-size:16px}
+  .cl2{display:none;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--grey);margin-top:6px}
+  .cl2 i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+  .concl{margin:16px 0 0;font-size:17px;font-weight:600;line-height:1.45}
   .c4 .note{font-size:12px;color:var(--grey);margin:14px 0 0;line-height:1.5}
   @media (max-width:700px){
     .c4row{grid-template-columns:1fr}
@@ -110,6 +131,7 @@
     .but::after{content:"↓";right:auto;bottom:-20px}
     .c4row .c4p:last-child{margin-top:12px}
     .kp{grid-template-columns:1fr}
+    .cl{display:none} .cl2{display:flex} .ct div{font-size:0} .pc{grid-template-columns:64px 1fr 52px}
     .slab{font-size:11px} .slab span:last-child{text-align:right}
     .stack b{white-space:nowrap} .s2 b{font-size:11px!important}
   }
@@ -151,7 +173,7 @@
 
   <div class="kicker">Курс на живому ринку · №1 · 5 грудня 2026</div>
   <h1>Одна людина <em>і 500 компаній</em></h1>
-  <p class="lead">Найбільша компанія світу за сім тижнів втратила майже половину вартості. Найгучніша частина цієї історії — скандал навколо її CEO. А разом з NVIDIA хитало і «найдиверсифікованіший» фонд — S&amp;P 500.</p>
+  <p class="lead">Ще в жовтні NVIDIA була найдорожчою публічною компанією світу. Менш ніж за сім тижнів її акції втратили майже половину вартості. Найгучніша частина цієї історії — скандал навколо її CEO. А разом з NVIDIA хитало і «найдиверсифікованіший» фонд — S&amp;P 500.</p>
 
   <section class="story">
     <p><span class="beat">12 листопада.</span> NVIDIA — найдорожча компанія світу — повідомляє: Дженсен Хуанг, який заснував її і керував нею 33 роки, іде у відставку. Негайно. Причина — скандал з його особистими стосунками: жінку, з якою він був пов'язаний, підозрюють у шпигунстві на користь Китаю. Сам Хуанг заперечує, що передавав їй будь-яку конфіденційну інформацію.</p>
@@ -3001,12 +3023,8 @@ z
     <figcaption>Ціна акції NVIDIA на закритті в ключові дні, 6 жовтня — 4 грудня 2026. Точки — ключові дні, не щоденний ряд.</figcaption>
   </figure>
 
-  <div class="numbers">
-    <div class="num down"><b>−47,5%</b><span>NVIDIA від рекорду до 20 листопада</span></div>
-    <div class="num up"><b>+31,5%</b><span>за один день після повернення Хуанга</span></div>
-    <div class="num down"><b>≈ −4 п.п.</b><span>оцінка внеску NVIDIA у зміну S&amp;P 500 від рекорду до дна — не падіння самого індексу</span></div>
-    <div class="num down"><b>≈ 44%</b><span>падіння S&amp;P 500 4 грудня — від двох компаній із 500 (оцінка)</span></div>
-  </div>
+  <p>На перший погляд, ця історія стосується лише тих, хто купував акції NVIDIA. Але NVIDIA входить до складу S&amp;P 500 — індексу, який об'єднує близько 500 великих американських компаній.</p>
+  <p>Тому зміни вартості її акцій відчувають і ті інвестори, які вкладали гроші не в окрему компанію, а в широкий індексний фонд. Чому так відбувається?</p>
 
   <h2>Мовою <em>курсу</em></h2>
   <p>Те, що відбувалося з NVIDIA, — це теми двох модулів, які у вас уже відкриті.</p>
@@ -5608,16 +5626,16 @@ z
       </figure>
     </div>
     <div class="pair">
-      <div class="fact"><b>2 компанії — ≈ 44% падіння</b><span>S&amp;P 500, 4 грудня 2026</span></div>
+      <div class="fact"><b>Дві компанії — ≈ −0,65 п.п.</b><span>внесок у падіння S&amp;P 500 4 грудня 2026 (оцінка)</span></div>
       <div class="idea"><span class="lesson">Уроки 2.5–2.6</span>
-        <p>4 грудня акцій, що зросли, було навіть більше, ніж тих, що впали: 248 проти 246. А індекс втратив 1,47%. Майже половину падіння дали дві компанії, які разом важать 8,3% індексу. Ось що означає залежність: не скільки у вас позицій, а що буде з портфелем, якщо одна точка зміниться не на вашу користь. Як у Марії, в якої на одній опорі трималися дві функції.</p></div>
+        <p>4 грудня акцій, що зросли, було більше, ніж тих, що впали: 248 проти 246. Проте S&amp;P 500 знизився на 1,47%, бо компанії в індексі мають різну вагу. NVIDIA та Broadcom разом становили 8,3% індексу. Того дня їхні акції подешевшали приблизно на 7,8%, а сумарний внесок двох компаній у падіння індексу склав близько −0,65 відсоткового пункту з −1,47% — майже половину. Ось що означає залежність: не скільки у вас позицій, а що буде з портфелем, якщо одна точка зміниться не на вашу користь. Як у Марії, в якої на одній опорі трималися дві функції.</p></div>
       <figure>
         <div class="c4">
           <h4>4 грудня: чому індекс упав, хоча більше акцій зросло</h4>
-          <p class="sub">Рахувати компанії і рахувати вагу — дві різні картинки одного дня.</p>
+          <p class="sub">Кількість компаній і їхня вага в індексі — різні показники.</p>
           <div class="c4row">
             <div class="c4p">
-              <h5>Ширина ринку S&amp;P 500</h5>
+              <h5><span class="no">1</span>Ширина ринку, кількість акцій</h5>
               <p class="hint">Кожна клітинка — одна компанія. Усі однакові.</p>
               <div class="dots"><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="x"></i><i class="d"></i><i class="d"></i><i class="x"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i></div>
               <div class="leg"><span class="u"><b>248</b>зросли</span><span class="d"><b>246</b>упали</span></div>
@@ -5625,21 +5643,28 @@ z
             </div>
             <div class="but">але</div>
             <div class="c4p">
-              <h5>Хто потягнув індекс вниз</h5>
-              <p class="hint">Частка в падінні S&amp;P 500 4 грудня (оцінка)</p>
-              <div class="stack">
-                <div class="s1"><b>≈ 30%</b></div>
-                <div class="s2"><b style="font-size:14px">≈ 14%</b></div>
-                <div class="s3"><b>≈ 56%</b></div>
+              <div class="st">
+                <h5><span class="no">2</span>Вага в індексі, %</h5>
+                <div class="wb"><div style="flex:8.3;background:var(--peach-d)"></div><div style="flex:91.7;background:#d9dde5"></div></div>
+                <div class="wl"><span><b>8,3%</b> NVIDIA + Broadcom</span><span>решта компаній — <b>91,7%</b></span></div>
               </div>
-              <div class="slab"><span style="flex:30">NVIDIA</span><span style="flex:14">Broadcom</span><span style="flex:56">решта 498 компаній</span></div>
-              <div class="kp">
-                <div><b>−1,47%</b>S&amp;P 500 за день</div>
-                <div class="big"><b>8,3% <span>→</span> ≈ 44%</b>вага двох компаній → їхня частка в падінні</div>
+              <div class="st">
+                <h5><span class="no">3</span>Зміна ціни за день, %</h5>
+                <div class="pc"><span>NVIDIA</span><div><i style="width:99.9%;background:var(--peach)"></i></div><b>−7,81%</b></div>
+                <div class="pc"><span>Broadcom</span><div><i style="width:100%;background:var(--peach-d)"></i></div><b>−7,82%</b></div>
+                <div class="pc"><span>S&amp;P 500</span><div><i style="width:18.8%;background:var(--blue)"></i></div><b>−1,47%</b></div>
+              </div>
+              <div class="st">
+                <h5><span class="no">4</span>Внесок у зміну S&amp;P 500, п.п.</h5>
+                <div class="ct"><div style="flex:45;background:var(--peach)">−0,45</div><div style="flex:20;background:var(--peach-d);color:#fff">−0,20</div><div style="flex:82;background:var(--blue)">−0,82</div></div>
+                <div class="cl"><span style="flex:45">NVIDIA</span><span style="flex:20">Broadcom</span><span style="flex:82">решта компаній</span></div>
+                <div class="cl2"><span><i style="background:var(--peach)"></i>NVIDIA −0,45</span><span><i style="background:var(--peach-d)"></i>Broadcom −0,20</span><span><i style="background:var(--blue)"></i>решта −0,82</span></div>
+                <div class="tot">Разом: S&amp;P 500 <b>−1,47%</b></div>
               </div>
             </div>
           </div>
-          <p class="note">Оцінка: внесок = вага в індексі на 03.12.2026 × зміна ціни 04.12 (NVIDIA −7,81%, Broadcom −7,82%). 248 + 246 = 494, а не 500: в індексі 503 акції (у кількох компаній два класи акцій), а частина паперів того дня закрилася без змін або не потрапила в підрахунок джерела. Джерела: StockAnalysis, Yahoo Finance, Swingfolio, The Company Chronicle. Не прогноз і не порада.</p>
+          <p class="concl">Дві компанії із сукупною вагою 8,3% дали ≈ −0,65 п.п. — майже половину денного падіння індексу.</p>
+          <p class="note">Вага компаній у S&amp;P 500 — у відсотках (%), зміна ціни — у відсотках зі знаком, внесок у зміну індексу — у відсоткових пунктах (п.п.). Внесок = вага в індексі на початок дня (закриття 03.12.2026: NVIDIA 5,71%, Broadcom 2,57%) × зміна ціни 04.12; оцінка, значення округлено. 248 + 246 = 494, а не 500: в індексі 503 акції (у кількох компаній два класи акцій), а частина паперів того дня закрилася без змін або не потрапила в підрахунок джерела. Джерела: StockAnalysis, Yahoo Finance, Swingfolio, The Company Chronicle. Не прогноз і не порада.</p>
         </div>
       </figure>
     </div>
@@ -5650,7 +5675,7 @@ z
     Диверсифікація — це не кількість позицій. Це відповідь на питання, від чого насправді залежить ваш капітал.
   </div>
 
-  <p class="disclaimer">Не прогноз і не порада купувати чи продавати. Розбір того, як працює ринок, на якому ми інвестуємо. Оцінка «≈ −4 п.п.» — вага NVIDIA в індексі на 30.09.2026 (8,38%) × падіння 47,5%; це внесок однієї компанії, а не зміна індексу. Оцінка «≈ 44%» — вага на 03.12.2026 × зміна ціни 04.12: NVIDIA 5,71% × −7,81% ≈ −0,45 п.п., Broadcom 2,57% × −7,82% ≈ −0,20 п.п. з −1,47%. «−27%» — від рекорду до закриття 11.11 ($173,73). «−24%» — від закриття 12.11 ($166,19) до 20.11 ($125,53).</p>
+  <p class="disclaimer">Не прогноз і не порада купувати чи продавати. Розбір того, як працює ринок, на якому ми інвестуємо. Внесок у зміну індексу 4 грудня — оцінка: вага на 03.12.2026 × зміна ціни 04.12: NVIDIA 5,71% × −7,81% ≈ −0,45 п.п., Broadcom 2,57% × −7,82% ≈ −0,20 п.п. з −1,47%. «−27%» — від рекорду до закриття 11.11 ($173,73). «−24%» — від закриття 12.11 ($166,19) до 20.11 ($125,53).</p>
 
   <div class="sources">Джерела:
     <ol>

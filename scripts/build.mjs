@@ -18,6 +18,8 @@ const YEAR = new Date().getFullYear();
 const MONTHS = ['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'];
 const FONT = '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,300;0,400;0,600;0,700;1,300&display=swap" rel="stylesheet">';
 
+// Єдиний дозволений лічильник — GoatCounter (без cookies). Підключається на всіх сторінках звідси.
+const ANALYTICS = site.goatcounter ? `<script data-goatcounter="${site.goatcounter}" async src="https://gc.zgo.at/count.js"></script>\n` : '';
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const dateLabel = iso => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; };
 const write = (rel, content) => { const f = path.join(OUT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, content); };
@@ -37,6 +39,7 @@ const footer = (withNotice = true) => `${withNotice ? `<aside class="ks-noticeba
 ` : ''}<footer class="ks-foot"><div class="ks-in">
   <p class="ks-disc">${esc(site.footer)}</p>
   <p class="ks-legal"><b>Важлива інформація.</b> ${esc(site.disclaimer)}</p>
+  ${site.analyticsNote ? `<p class="ks-legal">${esc(site.analyticsNote)}</p>` : ''}
   <p class="ks-fl"><a href="${esc(site.courseUrl)}">Офіційна сторінка курсу «${esc(site.courseName)}»</a><span>${esc(site.brand)} · ${YEAR}</span></p>
 </div></footer>`;
 
@@ -72,7 +75,7 @@ function shellPage({ prefix, current, title, description, urlPath, image, body, 
 ${metaTags({ title, description, url: base + '/' + urlPath, image, type })}
 ${FONT}
 <link rel="stylesheet" href="${prefix}assets/site.css">
-${extraHead}</head>
+${extraHead}${ANALYTICS}</head>
 <body class="ks-page">
 ${header(prefix, current)}
 <main class="ks-main">
@@ -114,7 +117,7 @@ for (const it of items) {
   else html = html.replace(/<\/head>/i, `${head}</head>`);
   if (!/fonts\.googleapis\.com\/css2\?family=Mulish/.test(html)) html = html.replace(/<\/head>/i, `${FONT}\n</head>`);
   // спільна типографіка нотаток — останньою в <head>, щоб перекрити кеглі тексту нотатки
-  html = html.replace(/<\/head>/i, `<link rel="stylesheet" href="${prefix}assets/notes.css">\n</head>`);
+  html = html.replace(/<\/head>/i, `<link rel="stylesheet" href="${prefix}assets/notes.css">\n${ANALYTICS}</head>`);
   html = html.replace(/(<body[^>]*>)/i, `$1\n${header(prefix, 'item')}\n`);
   html = html.replace(/<\/body>/i, `${footer()}\n</body>`);
   write(`${it.url}index.html`, html);

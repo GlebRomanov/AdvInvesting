@@ -9,5 +9,7 @@
   "courseName": "Просунуте інвестування",
   "courseUrl": "https://ostkap.school/courses/advanced-invest",
   "baseUrl": "https://glebromanov.github.io/AdvInvesting",
-  "noindex": true
+  "noindex": true,
+  "goatcounter": "https://glebromanov.goatcounter.com/count",
+  "analyticsNote": "Сайт рахує відвідування через GoatCounter, без cookies і без персональних даних."
 }

@@ -26,7 +26,11 @@ inbox/                       сюди автор кладе нові нотат�
 ```
 
 `_site/` не комітиться — його збирає GitHub Actions. `og.png` комітиться (в Actions немає браузера).
-Сторонніх скриптів, трекерів, cookie-банерів немає і не додавати. Єдиний зовнішній ресурс — шрифт Mulish (Google Fonts).
+**Без трекерів, крім GoatCounter (без cookies). Інших не додавати.** Cookie-банерів немає і не потрібно.
+GoatCounter (код сайту `glebromanov`, панель https://glebromanov.goatcounter.com) підключається один раз у
+scripts/build.mjs (`ANALYTICS`, адреса — `goatcounter` у site.json) на всіх сторінках; рядок про нього — у футері
+(`analyticsNote`). З localhost GoatCounter відвідування не рахує — перевіряти лише на живому сайті.
+Інші зовнішні ресурси: шрифт Mulish (Google Fonts) і скрипт gc.zgo.at/count.js — більше нічого.
 На головній є маленький власний inline-скрипт фільтрів; без JS стрічка показується повністю, фільтри приховані.
 
 ### Рубрики й адреси

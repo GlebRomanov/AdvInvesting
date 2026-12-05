@@ -36,6 +36,7 @@ const noticeHtml = () => `${esc(site.notice)} Офіційна сторінка 
 const footer = (withNotice = true) => `${withNotice ? `<aside class="ks-noticebar"><div class="ks-in"><p class="ks-notice">${noticeHtml()}</p></div></aside>
 ` : ''}<footer class="ks-foot"><div class="ks-in">
   <p class="ks-disc">${esc(site.footer)}</p>
+  <p class="ks-legal"><b>Важлива інформація.</b> ${esc(site.disclaimer)}</p>
   <p class="ks-fl"><a href="${esc(site.courseUrl)}">Офіційна сторінка курсу «${esc(site.courseName)}»</a><span>${esc(site.brand)} · ${YEAR}</span></p>
 </div></footer>`;
 

@@ -1,0 +1,20 @@
+/* Спільна типографіка текстів нотаток. Підключається ПІСЛЯ власного CSS нотатки (перед </head>),
+   тож перекриває лише кеглі тексту. Графіки, таблиці й картки нотатки не чіпає. */
+body{font-size:16px;line-height:1.6}
+h1{font-size:36px}
+.lead{font-size:17.5px;line-height:1.55}
+h2{font-size:25px;margin-top:48px}
+.story p{font-size:15.5px}
+.quote{font-size:17px}
+.act h3{font-size:16.5px}
+.act p,.idea p{font-size:15.5px}
+.disclaimer{font-size:14px}
+@media (max-width:640px){
+  body{font-size:15.5px}
+  h1{font-size:29px}
+  h2{font-size:22px;margin-top:40px}
+  .lead{font-size:16.5px}
+  .story p{font-size:15px}
+  .quote{font-size:16px}
+  .act p,.idea p{font-size:15px}
+}

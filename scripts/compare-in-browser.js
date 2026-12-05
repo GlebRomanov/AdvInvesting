@@ -1,23 +1,16 @@
-// Порівняння сторінки на сайті з оригіналом. Виконати в браузері (javascript_tool) на будь-якій
-// сторінці http://localhost:8080/ (node scripts/serve.mjs). Замініть URL на адресу матеріалу.
-// Результат: diff = 0 означає, що всі видимі елементи <main> мають ті самі розміри, позиції, шрифти й кольори.
+// Перевірка, що нотатка на сайті містить той самий текст і ту саму розмітку, що й оригінал автора.
+// Виконати в браузері (javascript_tool) на будь-якій сторінці http://localhost:8080/ (node scripts/serve.mjs).
+// Замініть URL_ на адресу нотатки. Геометрію не порівнюємо: кеглі тексту навмисно задає assets/notes.css.
+// Результат: textSame і tagsSame мають бути true; svg/figure — однакова кількість графіків.
 const URL_ = 'doslidzhennia/polityka-yakoi-nemaie-na-paperi/';
-async function measure(url, w) {
+async function snap(url) {
   const f = document.createElement('iframe');
-  f.style.cssText = `position:fixed;left:0;top:0;width:${w}px;height:800px;border:0;opacity:0;pointer-events:none`;
-  f.src = url; document.body.appendChild(f);
-  await new Promise(r => f.onload = r); await f.contentDocument.fonts.ready; await new Promise(r => setTimeout(r, 800));
-  const m = f.contentDocument.querySelector('main'); const top = m.getBoundingClientRect().top;
-  const sig = [...m.querySelectorAll('*')].map(e => {
-    const r = e.getBoundingClientRect(); if (!r.width && !r.height) return 'zero';
-    const cs = f.contentWindow.getComputedStyle(e);
-    return [r.left.toFixed(1), (r.top - top).toFixed(1), r.width.toFixed(1), r.height.toFixed(1), cs.fontFamily.slice(0, 8), cs.fontSize, cs.fontWeight, cs.color, cs.backgroundColor].join('|');
-  });
-  f.remove(); return sig;
+  f.style.cssText = 'position:fixed;left:0;top:0;width:1280px;height:800px;border:0;opacity:0;pointer-events:none';
+  f.src = url; document.body.appendChild(f); await new Promise(r => f.onload = r);
+  const m = f.contentDocument.querySelector('main');
+  const out = { text: m.textContent.replace(/\s+/g, ' ').trim(), tags: [...m.querySelectorAll('*')].map(e => e.tagName + '.' + (typeof e.className === 'string' ? e.className : e.className.baseVal)).join(','),
+    svg: m.querySelectorAll('svg').length, figure: m.querySelectorAll('figure,.chart').length };
+  f.remove(); return out;
 }
-const res = {};
-for (const w of [390, 1280]) {
-  const a = await measure('/__original/' + URL_ + 'page.html', w), b = await measure('/' + URL_, w);
-  res[w] = { compared: a.filter(s => s !== 'zero').length, diff: a.filter((s, i) => s !== b[i]).length + Math.abs(a.length - b.length) };
-}
-res
+const a = await snap('/__original/' + URL_ + 'page.html'), b = await snap('/' + URL_);
+({ textSame: a.text === b.text, tagsSame: a.tags === b.tags, svg: [a.svg, b.svg], figure: [a.figure, b.figure] })

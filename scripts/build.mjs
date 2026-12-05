@@ -113,6 +113,8 @@ for (const it of items) {
   if (/<meta name="viewport"[^>]*>/i.test(html)) html = html.replace(/(<meta name="viewport"[^>]*>)/i, `$1${head}`);
   else html = html.replace(/<\/head>/i, `${head}</head>`);
   if (!/fonts\.googleapis\.com\/css2\?family=Mulish/.test(html)) html = html.replace(/<\/head>/i, `${FONT}\n</head>`);
+  // спільна типографіка нотаток — останньою в <head>, щоб перекрити кеглі тексту нотатки
+  html = html.replace(/<\/head>/i, `<link rel="stylesheet" href="${prefix}assets/notes.css">\n</head>`);
   html = html.replace(/(<body[^>]*>)/i, `$1\n${header(prefix, 'item')}\n`);
   html = html.replace(/<\/body>/i, `${footer()}\n</body>`);
   write(`${it.url}index.html`, html);

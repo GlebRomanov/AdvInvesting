@@ -1,0 +1,68 @@
+/* Спільні стилі сайту: шапка, футер, головна, службові сторінки.
+   Усі класи мають префікс ks-, щоб не зачіпати власний CSS випусків. */
+:root{
+  --ks-bg:#F6F7FB; --ks-ink:#1f2023; --ks-grey:#5d6470; --ks-blue:#8FC5FB; --ks-blue-d:#2f6fb0;
+  --ks-peach:#E5A985; --ks-peach-d:#b8774f; --ks-dark:#222222; --ks-soft:#e6e8ee; --ks-line:#dfe3ea;
+}
+
+/* ---------- шапка ---------- */
+.ks-head{border-bottom:1px solid var(--ks-line);background:var(--ks-bg);
+  font-family:"Mulish",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.3}
+.ks-head .ks-in{max-width:820px;margin:0 auto;padding:18px 24px;display:flex;align-items:center;
+  justify-content:space-between;gap:16px;flex-wrap:wrap}
+.ks-head a{color:var(--ks-ink);text-decoration:none}
+.ks-brand{font-size:16px;font-weight:700;letter-spacing:.01em;display:flex;align-items:center;gap:10px}
+.ks-brand i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--ks-peach);
+  box-shadow:6px 0 0 var(--ks-blue);margin-right:6px;font-style:normal}
+.ks-nav{display:flex;gap:22px;font-size:15px;font-weight:600}
+.ks-nav a{color:var(--ks-grey);padding:4px 0;border-bottom:2px solid transparent}
+.ks-nav a:hover,.ks-nav a[aria-current="page"]{color:var(--ks-ink);border-bottom-color:var(--ks-blue)}
+
+/* ---------- футер ---------- */
+.ks-foot{border-top:1px solid var(--ks-line);margin-top:24px;
+  font-family:"Mulish",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.5}
+.ks-foot .ks-in{max-width:820px;margin:0 auto;padding:28px 24px 40px;display:flex;justify-content:space-between;
+  gap:12px 24px;flex-wrap:wrap;font-size:14px;color:var(--ks-grey)}
+.ks-foot b{font-weight:700;color:var(--ks-ink)}
+
+/* ---------- сторінки сайту (головна, про курс, 404) ---------- */
+.ks-page{margin:0;background:var(--ks-bg);color:var(--ks-ink);
+  font-family:"Mulish",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:18px;line-height:1.6}
+.ks-page *{box-sizing:border-box}
+.ks-main{max-width:820px;margin:0 auto;padding:56px 24px 48px}
+.ks-kicker{font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--ks-grey);
+  padding-bottom:12px;border-bottom:1px solid var(--ks-line);margin-bottom:28px}
+.ks-h1{font-weight:300;font-size:46px;line-height:1.12;margin:0 0 16px}
+.ks-h1 em{font-style:italic;color:var(--ks-peach-d)}
+.ks-lead{font-size:20px;color:var(--ks-grey);margin:0 0 8px;max-width:640px}
+.ks-h2{font-weight:300;font-size:30px;line-height:1.2;margin:64px 0 20px}
+.ks-h2 em{font-style:italic;color:var(--ks-blue-d)}
+.ks-text p{margin:0 0 18px}
+
+.ks-list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.ks-card{display:grid;grid-template-columns:84px 1fr;gap:4px 20px;background:#fff;border:1px solid var(--ks-line);
+  border-radius:14px;padding:22px 24px;color:inherit;text-decoration:none;transition:border-color .15s,transform .15s}
+.ks-card:hover{border-color:var(--ks-blue);transform:translateY(-1px)}
+.ks-num{grid-row:1 / span 3;font-size:34px;font-weight:300;line-height:1;color:var(--ks-blue-d)}
+.ks-num small{display:block;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--ks-grey);margin-bottom:6px}
+.ks-date{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ks-grey)}
+.ks-title{font-size:24px;font-weight:300;line-height:1.25;margin:2px 0 4px}
+.ks-title em{font-style:italic;color:var(--ks-peach-d)}
+.ks-ann{font-size:16px;color:var(--ks-grey);margin:0}
+.ks-note{background:#fff;border:1px dashed #9aa0ab;border-radius:14px;padding:22px 24px;color:var(--ks-grey)}
+
+@media (max-width:640px){
+  .ks-head .ks-in{padding:14px 16px}
+  .ks-brand{font-size:15px}
+  .ks-nav{gap:16px;font-size:14px}
+  .ks-main{padding:36px 16px 32px}
+  .ks-h1{font-size:34px}
+  .ks-lead{font-size:18px}
+  .ks-h2{font-size:26px;margin-top:48px}
+  .ks-card{grid-template-columns:1fr;padding:18px 18px}
+  .ks-num{grid-row:auto;font-size:15px;font-weight:700;display:flex;gap:8px;align-items:baseline}
+  .ks-num small{display:inline;margin:0}
+  .ks-title{font-size:22px}
+  .ks-foot .ks-in{padding:24px 16px 32px}
+}

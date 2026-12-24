@@ -153,7 +153,11 @@ ${rows}
 }
 
 // Головна: стрічка нотаток із фільтрами
-const usedRubrics = RUBRICS.filter(r => items.some(it => it.rubric === r.code));
+// Воркшопи (data/vorkshopy.json) стоять у стрічці поруч із нотатками; анонс — перше речення вступу
+const feed = [...readJson('data/vorkshopy.json').map(w => ({
+  rubric: 'vorkshopy', title: w.title, summary: w.intro.split(/(?<=[.!?])\s+(?=[А-ЯІЇЄҐ])/)[0], modules: w.modules, date: w.date, url: w.url,
+})), ...items].sort((a, b) => b.date.localeCompare(a.date));
+const usedRubrics = RUBRICS.filter(r => feed.some(it => it.rubric === r.code));
 const MODULES = [1, 2, 3, 4, 5, 6];
 const chip = (param, value, label) =>
   `<a class="ks-chip" href="?${param}=${value}" data-${param}="${value}">${label}</a>`;
@@ -161,7 +165,7 @@ const filters = `<div class="ks-filters" aria-label="Фільтри">
   <div class="ks-row" role="group" aria-label="Рубрика"><a class="ks-chip" href="./" data-r="">Усе</a>${usedRubrics.map(r => chip('r', r.code, esc(r.name))).join('')}</div>
   <div class="ks-row" role="group" aria-label="До теми модуля"><span class="ks-rowlab">До теми модуля:</span><a class="ks-chip" href="./" data-m="">Усі</a>${MODULES.map(m => chip('m', m, `М${m}`)).join('')}</div>
 </div>`;
-const cards = items.map(it => {
+const cards = feed.map(it => {
   const r = rubricOf(it.rubric);
   return `  <li class="ks-item" data-r="${it.rubric}" data-m=" ${it.modules.join(' ')} "><article class="ks-card">
     <div class="ks-top"><span class="ks-rub" style="background:${r.color};color:${r.text}">${esc(rubricLabel(it))}</span><time datetime="${it.date}">${dateLabel(it.date)}</time></div>
@@ -198,19 +202,6 @@ const filterScript = `<script>
 })();
 </script>
 `;
-// Блок «Воркшопи» над стрічкою: картки з data/vorkshopy.json (анонс — перше речення вступу)
-const workshops = readJson('data/vorkshopy.json');
-const workshopBlock = !workshops.length ? '' : `<section class="ks-ws" aria-labelledby="ks-ws-h">
-<h2 class="ks-sec" id="ks-ws-h">Воркшопи</h2>
-<ul class="ks-wslist">
-${workshops.map(w => `  <li><article class="ks-card">
-    <h3 class="ks-title"><a href="${w.url}">${esc(w.title)}</a></h3>
-    <p class="ks-ann">${esc(w.intro.split(/(?<=[.!?])\s+(?=[А-ЯІЇЄҐ])/)[0])}</p>
-    <div class="ks-mods-tags"><span>${esc(w.module)}</span><i>·</i><span>файлів: ${w.files.length}</span></div>
-  </article></li>`).join('\n')}
-</ul>
-</section>
-<h2 class="ks-sec">Нотатки</h2>`;
 write('index.html', shellPage({
   prefix: '', current: 'home', urlPath: '',
   title: site.siteName,
@@ -221,7 +212,6 @@ write('index.html', shellPage({
 <h1 class="ks-h1">Нотатки <em>на полях</em></h1>
 <p class="ks-lead">${esc(site.siteAbout)}</p>
 <p class="ks-notice">${noticeHtml()}</p>
-${workshopBlock}
 ${filters}
 <ul class="ks-list" id="notatky">
 ${cards}

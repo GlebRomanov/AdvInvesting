@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Звідки аналітики знають, скільки коштуватиме акція? — Нотатки на полях</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,300;0,400;0,600;0,700;1,300&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F6F7FB; --ink:#1f2023; --grey:#5d6470; --line:#dfe3ea;
+    --blue:#8FC5FB; --blue-d:#2f6fb0; --peach:#E5A985; --peach-d:#b8774f; --dark:#222222; --soft:#e6e8ee;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font-family:"Mulish",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+       font-size:18px;line-height:1.6}
+  .wrap{max-width:820px;margin:0 auto;padding:48px 24px 72px}
+  .kicker{font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--grey);
+          padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:28px}
+  h1{font-weight:300;font-size:44px;line-height:1.15;margin:0 0 12px}
+  h1 em{font-style:italic;color:var(--peach-d)}
+  .lead{font-size:20px;color:var(--grey);margin:0 0 36px}
+  .tag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;
+       background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 14px;margin-bottom:28px}
+  h2{font-weight:300;font-size:30px;line-height:1.2;margin:56px 0 16px}
+  h2 em{font-style:italic;color:var(--blue-d)}
+  p{margin:0 0 18px}
+  .story p{font-size:19px}
+  .beat{font-weight:700}
+  figure{margin:32px 0 36px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+  figure svg{width:100%;height:auto;display:block}
+  figcaption{font-size:13px;color:var(--grey);margin:10px 6px 2px}
+  .numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:32px 0}
+  .num{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 16px}
+  .num b{display:block;font-size:30px;font-weight:700;line-height:1.1}
+  .num span{display:block;font-size:13px;color:var(--grey);margin-top:6px;line-height:1.35}
+  .num.down b{color:var(--peach-d)} .num.up b{color:var(--blue-d)}
+  .quote{background:var(--dark);color:#f2f3f5;border-radius:14px;padding:26px 28px;margin:32px 0;font-size:20px;line-height:1.5}
+  .quote small{display:block;color:var(--blue);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:10px}
+  .actions{display:grid;gap:14px;margin:20px 0 32px}
+  .act{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 24px;display:grid;grid-template-columns:44px 1fr;gap:6px 14px}
+  .act .n{font-size:28px;font-weight:700;color:var(--blue-d);line-height:1}
+  .act h3{margin:0;font-size:18px;font-weight:700}
+  .act p{grid-column:2;margin:0;font-size:17px}
+  .map{display:grid;gap:14px;margin:20px 0 32px}
+  .pair{display:grid;grid-template-columns:230px 1fr;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .fact{background:var(--soft);padding:20px 20px}
+  .fact b{display:block;font-size:22px;line-height:1.2;color:var(--peach-d)}
+  .fact span{display:block;font-size:13px;color:var(--grey);margin-top:6px}
+  .idea{padding:18px 24px}
+  .idea p{margin:6px 0 0;font-size:17px}
+  .lesson{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-d)}
+  @media (max-width:640px){.pair{grid-template-columns:1fr}}
+  .disclaimer{font-size:15px;color:var(--grey);border-top:1px solid var(--line);padding-top:18px;margin-top:40px}
+  .sources{font-size:13px;color:var(--grey);margin-top:14px}
+  .sources ol{padding-left:18px;margin:6px 0 0}
+  .sources a{color:var(--grey)}
+  @media (max-width:640px){
+    h1{font-size:34px} h2{font-size:26px}
+    .numbers{grid-template-columns:repeat(2,1fr)}
+    body{font-size:17px}
+  }
+
+  .chart{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin:26px 0}
+  .chart h4{margin:0;font-size:20px;line-height:1.3}
+  .chart .sub{margin:4px 0 14px;color:var(--grey);font-size:14.5px}
+  .chart .src{font-size:12px;color:var(--grey);margin:12px 0 0;line-height:1.5}
+  .chart svg{width:100%;height:auto;display:block}
+  .quote2{border-left:4px solid var(--peach-d);padding:6px 0 6px 18px;margin:20px 0;font-size:20px;line-height:1.45}
+  .quote2 small{display:block;font-size:13px;color:var(--grey);margin-top:6px}
+  .breadth{margin:18px 0 6px}
+  .breadth .bar{display:flex;height:34px;border-radius:8px;overflow:hidden;gap:2px}
+  .breadth .bar div{display:flex;align-items:center;padding:0 10px;font-weight:700;font-size:13.5px;white-space:nowrap}
+  .breadth .lab{font-size:12.5px;color:var(--grey);margin-top:6px}
+  .react{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .react .r{border-radius:12px;padding:14px;background:var(--bg)}
+  .react .r .t{font-size:13px;color:var(--grey);font-weight:700;letter-spacing:.04em}
+  .react .r b{display:block;font-size:28px;line-height:1.15;margin:6px 0 4px}
+  .react .r span{font-size:13px;color:var(--grey);line-height:1.4;display:block}
+  .react .dn b{color:var(--peach-d)} .react .up b{color:var(--blue-d)}
+  .react .dn{background:#fbeee6} .react .up{background:#e3f0fe}
+  @media (max-width:680px){ .react{grid-template-columns:1fr 1fr} .quote2{font-size:18px} }
+
+  .tbl{width:100%;border-collapse:collapse;font-size:15px}
+  .tbl td,.tbl th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  .tbl th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--grey)}
+  .tbl td.v{font-weight:800}
+  @media (max-width:680px){.tbl{font-size:14px}.tbl td,.tbl th{padding:8px 4px}}
+  .tbl .dn{color:var(--peach-d)} .tbl .up{color:var(--blue-d)}
+  .tbl small{color:var(--grey)}
+  .exp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .exp div{background:var(--bg);border-radius:12px;padding:14px}
+  .exp b{display:block;font-size:30px;line-height:1.1;color:var(--blue-d)}
+  .exp span{font-size:13.5px;color:var(--grey)}
+  @media (max-width:680px){.exp{grid-template-columns:1fr}}
+
+  .pc{display:grid;gap:12px;align-items:center;margin:10px 0;font-size:15px}
+  .pc div{background:#eef1f6;border-radius:6px;height:22px;overflow:hidden}
+  .pc i{display:block;height:100%;border-radius:6px}
+  .pc b{text-align:right;color:var(--peach-d)}
+  @media (max-width:680px){.pc{grid-template-columns:1fr 64px!important}.pc div{grid-column:1/3;grid-row:2}.pc b{grid-row:1;grid-column:2}}
+
+  .hmgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .hm{border-radius:12px;padding:14px 12px;min-height:96px;display:flex;flex-direction:column;justify-content:space-between}
+  .hm span{font-weight:700;font-size:15px;line-height:1.2}
+  .hm b{font-size:28px;line-height:1.1;margin-top:6px}
+  .hm small{font-size:12px;opacity:.85;margin-top:2px}
+  @media (max-width:680px){.hmgrid{grid-template-columns:repeat(2,1fr)}.hm b{font-size:24px}}
+
+  .tl{list-style:none;padding:0;margin:0}
+  .tl li{display:grid;grid-template-columns:86px 1fr;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .tl li:last-child{border-bottom:0}
+  .tl time{font-weight:800;color:var(--blue-d);font-size:15px}
+  .tl b{display:block;margin-bottom:2px}
+  .tl span{color:var(--grey);font-size:15px}
+  .bars2{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:end;height:220px;padding:0 12%}
+  .bars2 div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+  .bars2 i{display:block;width:100%;border-radius:10px 10px 0 0}
+  .bars2 b{font-size:26px;margin-bottom:6px}
+  .bars2 span{margin-top:8px;color:var(--grey);font-size:14px}
+  .rate{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 18px}
+  .rate span{background:var(--bg);border-radius:8px;padding:6px 10px;font-size:14px}
+  .rate span b{color:var(--blue-d)}
+  .rate span.w b{color:var(--peach-d)}
+  @media (max-width:680px){.tl li{grid-template-columns:70px 1fr}.bars2{padding:0 4%}}
+
+  .floors{display:flex;flex-direction:column;gap:8px}
+  .fl{border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:1fr auto;gap:4px 16px}
+  .fl b{font-size:16px}
+  .fl em{font-style:normal;font-weight:800;font-size:15px;text-align:right;white-space:nowrap}
+  .fl span{grid-column:1/3;font-size:14px;opacity:.9}
+  .f1{background:#e3f0fe;color:#1f2023}.f1 em{color:#2f6fb0}
+  .f2{background:#f6dccb;color:#1f2023}.f2 em{color:#b8774f}
+  .f3{background:#b8774f;color:#fff}
+  .yc{display:grid;grid-template-columns:190px 1fr 64px;gap:12px;align-items:center;margin:10px 0;font-size:15px}
+  .yc div{background:#eef1f6;border-radius:6px;height:24px;overflow:hidden}
+  .yc i{display:block;height:100%;border-radius:6px}
+  .yc b{text-align:right}
+  @media (max-width:680px){.fl{grid-template-columns:1fr}.fl em{text-align:left;white-space:normal}.fl span{grid-column:1}.yc{grid-template-columns:1fr 60px}.yc div{grid-column:1/3;grid-row:2}}
+
+  .alloc{display:grid;grid-template-columns:170px 1fr;gap:10px 14px;align-items:center;margin:8px 0}
+  .alloc .bar{display:flex;height:30px;border-radius:8px;overflow:hidden;font-size:13px;font-weight:700}
+  .alloc .bar span{display:flex;align-items:center;justify-content:center;color:#fff;white-space:nowrap}
+  .alloc .who b{display:block;font-size:15px}.alloc .who small{color:var(--grey);font-size:13px}
+  .s{background:#2f6fb0}.b{background:#8FC5FB;color:#1f2023!important}.a{background:#b8774f}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--grey);margin:4px 0 10px}
+  .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  .ans{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+  .ans div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .ans b{display:block;margin-bottom:4px}.ans span{font-size:14.5px;color:#3a3f48}
+  .ans em{display:block;font-style:normal;font-size:13px;color:var(--grey);margin-top:6px}
+  table.hist{width:100%;border-collapse:collapse;font-size:15px}
+  table.hist th{white-space:normal;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--grey);text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+  table.hist td{padding:10px 6px;border-bottom:1px solid var(--line)}
+  table.hist td.n{font-weight:800}
+  table.hist td.r{color:#b8774f;font-weight:800}
+  @media (max-width:680px){table.hist{font-size:12.5px}table.hist td{padding:8px 2px}table.hist th{font-size:10.5px;letter-spacing:.02em}table.hist td.r,table.hist td.n{white-space:normal}.alloc{grid-template-columns:1fr}.ans{grid-template-columns:1fr}table.hist{font-size:14px}table.hist td,table.hist th{white-space:normal;padding:8px 3px}}
+
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .two div{border-radius:12px;padding:16px}
+  .two b{display:block;font-size:34px;line-height:1.1}
+  .two span{font-size:14px}
+  .two small{display:block;font-size:13px;margin-top:4px;opacity:.85}
+  .logic{width:100%;border-collapse:collapse;font-size:15px}
+  .logic td{padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  .logic td:first-child{font-weight:800;white-space:nowrap}
+  .logic td.p{color:var(--blue-d);font-weight:800;white-space:nowrap}
+  @media (max-width:680px){.two{grid-template-columns:1fr}.logic,.logic tbody,.logic tr,.logic td{display:block;width:auto}.logic tr{padding:10px 0;border-bottom:1px solid var(--line)}.logic td{border:0;padding:2px 0;font-size:14.5px}.logic td:first-child,.logic td.p{display:inline-block;margin-right:8px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="kicker">Дослідження · модуль 3 · оцінка бізнесу</div>
+  <h1>Звідки аналітики знають, <em>скільки коштуватиме акція?</em></h1>
+  <p class="lead">У 1973 році принстонський професор Бертон Малкіел написав, що мавпа із зав’язаними очима, кидаючи дротики в біржові таблиці, збере портфель не гірший, ніж експерти. Через п’ятнадцять років Wall Street Journal вирішив це перевірити.</p>
+
+  <h2>Дротики <em>проти професіоналів</em></h2>
+  <p>З 1988 року журналісти газети кидали дротики в біржові котирування, а професійні інвестори обирали акції самі. Конкурс планували на місяць, а він тривав чотирнадцять років і 142 раунди. Професіонали перемогли: у середньому +10,2% проти +3,5% у дротиків.</p>
+  <p>Але сам Малкіел доказом це не вважав. Газета публікувала вибір експертів з поясненнями, і читачі купували ці акції: за два дні після публікації вони в середньому давали близько 4% понад ринок, а потім частина зростання зникала. А у дослідженні 1997 року Аткінс і Сандалі показали, що професіонали випереджали дротики, але їхня перевага над ринковими індексами була статистично незначущою. «Краще за дротики» ще не означає «краще за ринок».</p>
+  <p>На нашому воркшопі те саме питання прозвучало інакше: чи можна довіряти аналітикам, які пишуть «купувати, цільова ціна 200»? Щоб відповісти, спершу треба зрозуміти, хто ці люди і що саме вони роблять.</p>
+
+  <h2>Хто такі <em>аналітики</em></h2>
+  <p>Рекомендації, які ми бачимо на Bloomberg, Yahoo Finance чи Investing.com, здебільшого пишуть аналітики інвестиційних банків і брокерських компаній. Їх називають sell-side analysts — аналітики «сторони продажу».</p>
+  <p>Банки й брокери готують ці дослідження для своїх клієнтів — інвестиційних фондів та інших учасників ринку. Водночас ті самі фінансові установи можуть надавати послуги й компаніям, акції яких аналізують: організовувати випуск акцій чи облігацій, супроводжувати угоди.</p>
+  <p>Зазвичай аналітик спеціалізується на одній галузі: банках, технологічних компаніях, фармацевтиці. Він розбирає фінансову звітність, спілкується з керівництвом компаній, вивчає конкурентів, прогнозує фінансові показники й будує моделі оцінки бізнесу. Результат цієї роботи — аналітичний звіт на десятки сторінок. Цільова ціна і рекомендація — лише одне число і одне слово з нього.</p>
+
+  <h2>Прогноз, ціль <em>і рекомендація</em></h2>
+  <p>Приватний інвестор часто сприймає їх як одне ціле. Насправді це три різні відповіді на три різні питання.</p>
+  <div class="chart">
+    <h4>Три результати роботи аналітика</h4>
+    <table class="logic">
+      <tr><td>Прогноз</td><td>Скільки компанія може заробити в майбутньому?</td></tr>
+      <tr><td>Цільова ціна</td><td>Якою, за оцінкою аналітика, може бути ціна акції на визначеному горизонті, зазвичай через 12 місяців?</td></tr>
+      <tr><td>Рекомендація</td><td>Наскільки привабливою аналітик вважає акцію за критеріями рейтингової системи свого банку?</td></tr>
+    </table>
+  </div>
+  <p>Цільова ціна — це оцінка майбутньої вартості акції, отримана за певних припущень щодо бізнесу та його ринкової оцінки. Методи різні: дисконтування грошових потоків, мультиплікатори або їх поєднання. Це та сама логіка, якою ми оцінювали бізнес у третьому модулі, тільки рахував хтось інший.</p>
+  <p>Умовний приклад. Припустімо, аналітик прогнозує прибуток компанії на рівні 10 доларів на акцію. За мультиплікатора P/E 20 оцінка становитиме 200 доларів, за P/E 15 — лише 150. Прогноз прибутку однаковий, а оцінки акції різні. Тому два аналітики можуть однаково оцінювати перспективи бізнесу, але називати різні цільові ціни.</p>
+  <p>Приклад з воркшопу — Duolingo. За повідомленням Investing.com від 7 серпня 2025 року, в основу цільової ціни JPMorgan у 515 доларів на грудень 2026-го було покладено прогноз вільного грошового потоку Duolingo на 2027 рік у розмірі 553 млн доларів та мультиплікатор близько 44,5. Повний аналітичний звіт банку нам недоступний, тому відтворити весь розрахунок цільової ціни ми не можемо.</p>
+  <p>Обидва числа — припущення: і прогноз потоку на два роки вперед, і ціна, яку ринок за нього заплатить. Настав грудень 2026-го. Акція коштувала близько 166 доларів. 11 грудня той самий банк підвищив рекомендацію з «нейтрально» до «вище за ринок», а цільову ціну — до 200 доларів зі 155.</p>
+  <p>Чому банк позитивно оцінює акцію з цільовою ціною 200 доларів, якщо торік називав 515? Рекомендація залежить не лише від цільової ціни, а й від поточної ціни акції та критеріїв рейтингу банку — наприклад, очікуваної дохідності порівняно з іншими акціями. До того ж 515 і 200 — оцінки, зроблені в різний час і на різні горизонти.</p>
+
+  <h2>Як часто ціль <em>досягається</em></h2>
+  <p>Найвідоміше дослідження — Бредшоу, Браун і Хуан — охоплює майже пів мільйона цільових цін на американські акції за 2000–2009 роки.</p>
+  <div class="chart">
+    <h4>Скільки цілей справдилося</h4>
+    <p class="sub">12-місячні цільові ціни аналітиків, акції США, 2000–2009.</p>
+    <div class="two">
+      <div style="background:#f6dccb"><b style="color:#b8774f">38%</b><span>ціна на рівні цілі або вище через 12 місяців</span></div>
+      <div style="background:#e3f0fe"><b style="color:#2f6fb0">64%</b><span>ціна торкнулася цілі хоча б раз за рік</span></div>
+    </div>
+    <p class="src">Bradshaw, Brown, Huang, Review of Accounting Studies, 2013.</p>
+  </div>
+  <p>Дохідність, яку обіцяли цілі, у середньому перевищувала фактичну на 15 процентних пунктів. Ознаки того, що одні аналітики стабільно влучають краще за інших, дослідники знайшли — статистично значущі, але економічно слабкі.</p>
+
+  <h2>Чому аналітики частіше <em>рекомендують купувати</em></h2>
+  <p>Тут варто розрізняти дві речі. Дослідження точності показують оптимізм цільових цін: дохідність, яку передбачали цільові ціни, у середньому вища за фактичну. Розподіл рекомендацій показує інше — асиметрію: «купувати» трапляється значно частіше, ніж «продавати».</p>
+  <div class="chart">
+    <h4>Рекомендації аналітиків щодо акцій S&amp;P 500</h4>
+    <p class="sub">13 599 рекомендацій, станом на 21.12.2026.</p>
+    <div class="yc"><span>Купувати</span><div><i style="width:59.6%;background:#2f6fb0"></i></div><b>59,6%</b></div>
+    <div class="yc"><span>Тримати</span><div><i style="width:35.7%;background:#8FC5FB"></i></div><b>35,7%</b></div>
+    <div class="yc"><span>Продавати</span><div><i style="width:4.7%;background:#b8774f"></i></div><b>4,7%</b></div>
+    <p class="src">FactSet, 21.12.2026. Середня частка «купувати» за п’ять років — 56,0%.</p>
+  </div>
+  <p>Одна з причин — інтереси. Мікаелі та Вомак показали: акції, які після виходу на біржу рекомендували аналітики банку-організатора розміщення, поводилися гірше, ніж акції з рекомендацією «купувати» від незалежних брокерів. У 2003 році десять найбільших інвестиційних компаній, серед них і J.P. Morgan, уклали з SEC мирову угоду на 1,4 млрд доларів і відокремили дослідження від банківського бізнесу.</p>
+  <p>Після реформ, за даними Кадана і співавторів, пов’язані з компанією аналітики видавали оптимістичні рекомендації не частіше за інших, але негативні — як і раніше, неохоче. Конфлікт інтересів не доводить навмисного введення в оману в кожному випадку. Це радше постійний стимул бути м’якшим.</p>
+
+  <h2>Що насправді містить <em>рекомендація аналітика</em></h2>
+  <p><strong>«Продавати» рідше, але інформативніше.</strong> У дослідженні 1996 року Вомак з’ясував: після першої реакції ринку на нову рекомендацію «купувати» акції в середньому давали ще скромні 2,4% понад порівнянні за розміром компанії, і ефект швидко минав. Після «продавати» — мінус 9,1%, і рух тривав пів року.</p>
+  <p><strong>Порівнювати компанії простіше, ніж прогнозувати їхні ціни.</strong> Да і Шаумбург показали, що цільові ціни містять більше корисної інформації для порівняння акцій усередині однієї галузі, ніж для прогнозування їхньої майбутньої дохідності в абсолютних величинах.</p>
+  <p><strong>Розкид оцінок підказує, чи можна довіряти середній.</strong> Паллі, Стеффен і Чжан з’ясували: коли цілі аналітиків близькі, консенсус непогано пов’язаний з майбутньою дохідністю, а коли розкид великий — зв’язок стає сильно від’ємним. Після поганих новин одні аналітики вже знизили цілі, а інші не поспішають, тож консенсус лишається завищеним. У Duolingo 200 доларів від JPMorgan — одна з найоптимістичніших оцінок: медіана 16 цілей за пів року — 153,5 долара.</p>
+
+  <h2>То чи можна <em>довіряти?</em></h2>
+  <p>Залежить від того, якій частині роботи аналітика.</p>
+  <div class="chart">
+    <table class="logic">
+      <tr><td>Аналіз бізнесу</td><td>Якість інформації та аргументів</td></tr>
+      <tr><td>Прогноз показників</td><td>Обґрунтованість припущень</td></tr>
+      <tr><td>Цільова ціна</td><td>Результат моделі та обраних припущень</td></tr>
+      <tr><td>Рекомендація</td><td>Критерії рейтингу і можливі конфлікти інтересів</td></tr>
+    </table>
+  </div>
+  <p>Аналітик може правильно спрогнозувати прибуток компанії, але помилитися в тому, як ринок оцінюватиме цей прибуток. Неточна цільова ціна ще не означає поганого аналізу бізнесу. Цінність аналітичного звіту насамперед в аргументах, а не в кінцевій цифрі. <strong>Цільова ціна відповідає на питання «скільки, якщо», а не просто «скільки».</strong></p>
+
+  <p class="disclaimer">Не прогноз і не порада купувати чи продавати. Оцінки банків — їхні погляди на дату публікації. Історичні результати не гарантують майбутніх.</p>
+
+  <div class="sources">Джерела:
+    <ol>
+      <li><a href="https://www.dailyprincetonian.com/article/2002/05/fourteen-years-of-darts-on-wall-street-lead-malkiel-to-reassert-stock-theory">The Daily Princetonian — підсумки конкурсу дротиків WSJ, 2002</a></li>
+      <li><a href="https://www.scilit.com/publications/115cd61cc073322368ab7d7f1c7592a1">Barber, Loeffler — The “Dartboard” Column: Second-Hand Information and Price Pressure, JFQA, 1993</a></li>
+      <li><a href="https://doi.org/10.1080/758533290">Atkins, Sundali — Portfolio managers versus the darts: evidence from the Wall Street Journal’s Dartboard Column, Applied Economics Letters, 1997</a></li>
+      <li><a href="https://ng.investing.com/news/analyst-ratings/jpmorgan-raises-duolingo-stock-price-target-to-515-on-genai-innovation-93CH-2050486">Investing.com — JPMorgan: ціль 515 доларів на грудень 2026 року, 07.08.2025</a></li>
+      <li><a href="https://www.ibtimes.com.au/duolingo-shares-rise-jpmorgan-upgrade-user-growth-1880307">IBTimes — JPMorgan підвищує Duolingo до Overweight, ціль 200 доларів, 12.2026</a></li>
+      <li><a href="https://www.quiverquant.com/news/Duolingo+Rises+as+Analyst+Upgrade+Boosts+2027+Growth+Outlook">Quiver Quantitative — цільові ціни 16 аналітиків щодо Duolingo за пів року</a></li>
+      <li><a href="https://ideas.repec.org/a/spr/reaccs/v18y2013i4d10.1007_s11142-012-9216-5.html">Bradshaw, Brown, Huang — Do sell-side analysts exhibit differential target price forecasting ability?, Review of Accounting Studies, 2013</a></li>
+      <li><a href="https://insight.factset.com/where-are-analysts-most-optimistic-and-pessimistic-on-ratings-for-sp-500-companies-heading-into-2027">FactSet — рекомендації щодо акцій S&amp;P 500, 21.12.2026</a></li>
+      <li><a href="https://ideas.repec.org/a/oup/rfinst/v12y1999i4p653-86.html">Michaely, Womack — Conflict of Interest and the Credibility of Underwriter Analyst Recommendations, Review of Financial Studies, 1999</a></li>
+      <li><a href="https://www.sec.gov/litigation/litreleases/lr18438.htm">SEC — Federal Court Approves Global Research Analyst Settlement, 2003</a></li>
+      <li><a href="https://ideas.repec.org/a/oup/rfinst/v22y2009i10p4189-4217.html">Kadan, Madureira, Wang, Zach — Conflicts of Interest and Stock Recommendations: The Effects of the Global Settlement, Review of Financial Studies, 2009</a></li>
+      <li><a href="https://ideas.repec.org/a/bla/jfinan/v51y1996i1p137-67.html">Womack — Do Brokerage Analysts’ Recommendations Have Investment Value?, Journal of Finance, 1996</a></li>
+      <li><a href="https://academicweb.nd.edu/~zda/TargetPrice.pdf">Da, Schaumburg — Relative Valuation and Analyst Target Price Forecasts, Journal of Financial Markets, 2011</a></li>
+      <li><a href="https://pubsonline.informs.org/doi/fpi/10.1287/mnsc.2021.03549">Palley, Steffen, Zhang — The Effect of Dispersion on the Informativeness of Consensus Analyst Target Prices, Management Science, 2025</a></li>
+    </ol>
+  </div>
+</main>
+</body>
+</html>

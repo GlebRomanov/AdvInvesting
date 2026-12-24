@@ -124,6 +124,34 @@ for (const it of items) {
   for (const f of fs.readdirSync(src)) if (f !== 'page.html') fs.cpSync(path.join(src, f), path.join(OUT, it.url, f), { recursive: true });
 }
 
+// Воркшопи: сторінка зі списком файлів (data/vorkshopy.json), самі файли — content/<url> без змін імен
+const fileSize = n => n >= 1e6 ? `${(n / 1048576).toFixed(1).replace('.', ',')} МБ` : `${Math.max(1, Math.round(n / 1024))} КБ`;
+for (const w of readJson('data/vorkshopy.json')) {
+  const src = path.join(ROOT, 'content', w.url), dst = path.join(OUT, w.url);
+  fs.cpSync(src, dst, { recursive: true });
+  const rows = w.files.map(f => {
+    const p = path.join(src, f.file);
+    if (!fs.existsSync(p)) throw new Error(`Немає файлу content/${w.url}${f.file}`);
+    const isHtml = /\.html?$/i.test(f.file);
+    // власні HTML-файли воркшопу теж закриваємо від індексації (лише мета-тег у зібраній копії)
+    if (isHtml && site.noindex) fs.writeFileSync(path.join(dst, f.file), fs.readFileSync(p, 'utf8').replace(/(<meta charset[^>]*>)/i, '$1\n<meta name="robots" content="noindex, nofollow">'));
+    const link = isHtml ? `<a class="ks-dl" href="${esc(f.file)}" target="_blank" rel="noopener">Відкрити в новій вкладці</a>`
+      : `<a class="ks-dl" href="${esc(f.file)}" download>Завантажити</a>`;
+    return `  <li class="ks-file"><div><h2>${esc(f.title)}</h2><p>${esc(f.description)}</p></div><div class="ks-fact"><span>${esc(f.format)} · ${fileSize(fs.statSync(p).size)}</span>${link}</div></li>`;
+  }).join('\n');
+  write(`${w.url}index.html`, shellPage({
+    prefix: '../'.repeat(w.url.split('/').filter(Boolean).length), current: '', urlPath: w.url,
+    title: `${w.title} · ${site.brand}`, description: w.intro,
+    body: `<div class="ks-kicker">${esc(w.course)} · ${esc(w.module)}</div>
+<h1 class="ks-h1">${esc(w.title)}</h1>
+<p class="ks-lead">${esc(w.intro)}</p>
+<ol class="ks-files">
+${rows}
+</ol>
+<p class="ks-wdisc">${esc(w.disclaimer)}</p>`,
+  }));
+}
+
 // Головна: стрічка нотаток із фільтрами
 const usedRubrics = RUBRICS.filter(r => items.some(it => it.rubric === r.code));
 const MODULES = [1, 2, 3, 4, 5, 6];

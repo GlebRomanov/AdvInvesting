@@ -198,6 +198,19 @@ const filterScript = `<script>
 })();
 </script>
 `;
+// Блок «Воркшопи» над стрічкою: картки з data/vorkshopy.json (анонс — перше речення вступу)
+const workshops = readJson('data/vorkshopy.json');
+const workshopBlock = !workshops.length ? '' : `<section class="ks-ws" aria-labelledby="ks-ws-h">
+<h2 class="ks-sec" id="ks-ws-h">Воркшопи</h2>
+<ul class="ks-wslist">
+${workshops.map(w => `  <li><article class="ks-card">
+    <h3 class="ks-title"><a href="${w.url}">${esc(w.title)}</a></h3>
+    <p class="ks-ann">${esc(w.intro.split(/(?<=[.!?])\s+(?=[А-ЯІЇЄҐ])/)[0])}</p>
+    <div class="ks-mods-tags"><span>${esc(w.module)}</span><i>·</i><span>файлів: ${w.files.length}</span></div>
+  </article></li>`).join('\n')}
+</ul>
+</section>
+<h2 class="ks-sec">Нотатки</h2>`;
 write('index.html', shellPage({
   prefix: '', current: 'home', urlPath: '',
   title: site.siteName,
@@ -208,6 +221,7 @@ write('index.html', shellPage({
 <h1 class="ks-h1">Нотатки <em>на полях</em></h1>
 <p class="ks-lead">${esc(site.siteAbout)}</p>
 <p class="ks-notice">${noticeHtml()}</p>
+${workshopBlock}
 ${filters}
 <ul class="ks-list" id="notatky">
 ${cards}

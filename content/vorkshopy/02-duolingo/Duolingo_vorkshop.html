@@ -214,6 +214,16 @@ body{padding-left:224px}
 .rvz>.rvs{border:1.5px solid #c9ced8;border-radius:12px;padding:14px 18px}
 .rvz>.rvs p{border-top:1px solid #dfe3ea;padding-top:8px}
 </style>
+<style id="ks-mobile-menu">
+@media (max-width:999px){
+.top .wrap{gap:0 12px;padding-block:6px 0}
+.top .brand{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.top .kyiv{order:1;padding-left:0}
+.top .tabs{order:2;flex:1 0 100%;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.top .tabs::-webkit-scrollbar{display:none}
+.top .tabs a{white-space:nowrap;padding:11px 10px}
+}
+</style>
 <header class="top"><div class="wrap">
 <div class="brand">Duolingo · теза наживо</div>
 <nav class="tabs" id="tabs">
@@ -2057,7 +2067,7 @@ const DOCS=[
 ['Р7','R','Колективний позов акціонерів','https://stockanalysis.com/stocks/DUOL/','Позов щодо розкриття інформації','Картка','посилання',2],
 ['М1','M','Damodaran: ставки за галузями, січень 2026','https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/wacc.html','Ставка дисконтування за галуззю','Модель','посилання',3]];
 const LOC={"К12": ["dzherela/K12_10-K_FY2023.htm", "00 Звітність компанії/K12_10-K_FY2023.htm"], "К1": ["dzherela/K1_Lyst_akcioneram_Q3_2026.htm", "00 Звітність компанії/K1_Lyst_akcioneram_Q3_2026.htm"], "К2": ["dzherela/K2_10-Q_Q3_2026.htm", "00 Звітність компанії/K2_10-Q_Q3_2026.htm"], "К3": ["dzherela/K3_10-K_FY2025.pdf", "00 Звітність компанії/K3_10-K_FY2025.pdf"], "К4": ["dzherela/K4_Lyst_akcioneram_Q4_2025.pdf", "00 Звітність компанії/K4_Lyst_akcioneram_Q4_2025.pdf"], "К6": ["dzherela/K6_Proxy_2026.pdf", "00 Звітність компанії/K6_Proxy_2026.pdf"], "К7": ["dzherela/K7_Lyst_akcioneram_Q2_2026.htm", "00 Звітність компанії/K7_Lyst_akcioneram_Q2_2026.htm"], "К8": ["dzherela/K8_Lyst_akcioneram_Q1_2026.htm", "00 Звітність компанії/K8_Lyst_akcioneram_Q1_2026.htm"], "К9": ["dzherela/K9_10-Q_Q1_2026.htm", "00 Звітність компанії/K9_10-Q_Q1_2026.htm"], "К10": ["dzherela/K10_10-Q_Q2_2026.htm", "00 Звітність компанії/K10_10-Q_Q2_2026.htm"], "К11": ["dzherela/K11_10-K_FY2024.htm", "00 Звітність компанії/K11_10-K_FY2024.htm"]};
-const ROOT="C:\\Users\\ROMANOV\\OneDrive\\Документы\\Desktop\\Воркшоп 2\\";
+const ROOT="";
 const LOCAL=location.protocol==='file:';
 const href=c=>LOCAL&&LOC[c][1]?encodeURI(LOC[c][1].replace(/\\/g,'/')):LOC[c][0];
 const REL={3:['висока','r3'],2:['середня','r2'],1:['низька','r1']};
@@ -2353,5 +2363,9 @@ addEventListener('resize',apply);apply();})();
 
 
 <div style="text-align:center;font-size:12px;color:#5d6470;padding:18px 12px 28px">Навчальний кейс курсу «Просунуте інвестування», не інвестиційна рекомендація · дані на 18.12.2026 · документи компанії — у папці «dzherela»</div>
+<script>
+/* телефон: активна вкладка завжди видна у рядку меню */
+(()=>{const n=document.getElementById('tabs');if(!n)return;const go=()=>setTimeout(()=>{const a=n.querySelector('[aria-current]');if(a&&n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-n.offsetLeft-(n.clientWidth-a.offsetWidth)/2},60);addEventListener('hashchange',go);addEventListener('load',go);go()})();
+</script>
 </body>
 </html>
